@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>JobDesc → Resume</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#08080f;--surface:rgba(255,255,255,.04);--border:rgba(255,255,255,.08);--a1:#7c3aed;--a2:#3b82f6;--text:#e5e7eb;--muted:#6b7280;--ok:#10b981;--err:#ef4444;--r:10px}
+body{width:370px;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:1.5}
+/* header */
+.hdr{display:flex;align-items:center;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(59,130,246,.08))}
+.hdr-ico{width:30px;height:30px;background:linear-gradient(135deg,var(--a1),var(--a2));border-radius:8px;display:grid;place-items:center;font-size:15px;flex-shrink:0;box-shadow:0 0 14px rgba(124,58,237,.4)}
+.hdr h1{font-size:13px;font-weight:700}
+.hdr p{font-size:11px;color:var(--muted)}
+/* body */
+.bd{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+/* button */
+#btn-gen{width:100%;padding:10px;border:none;border-radius:var(--r);background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 18px rgba(124,58,237,.35);transition:opacity .2s,transform .15s}
+#btn-gen:hover:not(:disabled){opacity:.9;transform:translateY(-1px)}
+#btn-gen:disabled{opacity:.45;cursor:not-allowed}
+/* steps */
+.steps{display:none;flex-direction:column;gap:5px}
+.steps.on{display:flex}
+.step{display:flex;align-items:flex-start;gap:9px;padding:7px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--border);transition:all .3s}
+.step.active{border-color:rgba(124,58,237,.5);background:rgba(124,58,237,.08)}
+.step.done{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.06)}
+.step.err{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.06)}
+.s-ico{width:19px;height:19px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:10px;flex-shrink:0;margin-top:1px;transition:background .3s}
+.step.active .s-ico{background:var(--a1)}
+.step.done .s-ico{background:var(--ok)}
+.step.err .s-ico{background:var(--err)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(124,58,237,.6)}50%{box-shadow:0 0 0 4px rgba(124,58,237,0)}}
+.step.active .s-ico{animation:pulse 1.4s ease-in-out infinite}
+.s-lbl{font-size:12px}
+.step.active .s-lbl{color:#c4b5fd}
+.step.done .s-lbl{color:#6ee7b7}
+.step.err .s-lbl{color:#fca5a5}
+.s-det{font-size:11px;color:var(--muted);display:none}
+.s-det.on{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{display:inline-block;animation:spin .7s linear infinite}
+/* result */
+#res-card{display:none;border-radius:var(--r);border:1px solid rgba(16,185,129,.35);background:rgba(16,185,129,.06);padding:12px;gap:9px;flex-direction:column}
+#res-card.on{display:flex}
+.res-ttl{font-size:12px;font-weight:600;color:#6ee7b7}
+#btn-dl{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px;border-radius:8px;background:linear-gradient(135deg,#059669,#0891b2);color:#fff;font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 3px 12px rgba(5,150,105,.3);transition:opacity .2s,transform .15s}
+#btn-dl:hover{opacity:.9;transform:translateY(-1px)}
+.cloud-row{display:flex;align-items:center;gap:7px}
+.cloud-lbl{font-size:11px;color:var(--muted);white-space:nowrap}
+#cloud-inp{flex:1;font-size:11px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:5px 8px;outline:none;min-width:0}
+#btn-cpy{padding:5px 9px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:11px;cursor:pointer;flex-shrink:0;transition:background .2s}
+#btn-cpy:hover{background:rgba(255,255,255,.08)}
+/* error */
+#err-card{display:none;border-radius:var(--r);border:1px solid rgba(239,68,68,.35);background:rgba(239,68,68,.06);padding:11px 13px;font-size:12px;color:#fca5a5;line-height:1.6;word-break:break-word}
+#err-card.on{display:block}
+/* warn */
+#warn{display:none;font-size:11px;color:#fcd34d;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:8px 11px;line-height:1.6}
+#warn.on{display:block}
+/* settings toggle */
+.stg-tog{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;border-top:1px solid var(--border);cursor:pointer;color:var(--muted);font-size:12px;transition:color .2s;user-select:none}
+.stg-tog:hover{color:var(--text)}
+.chv{transition:transform .25s}
+.stg-tog.open .chv{transform:rotate(180deg)}
+/* settings panel */
+#stg{display:none;padding:0 16px 14px;flex-direction:column;gap:9px}
+#stg.on{display:flex}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:11px;color:var(--muted);font-weight:500}
+.fld input{width:100%;padding:7px 10px;border-radius:7px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;font-family:'SF Mono',ui-monospace,monospace;outline:none;transition:border-color .2s}
+.fld input:focus{border-color:var(--a1)}
+.fld .hint{font-size:10px;color:var(--muted);opacity:.7}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#btn-save{padding:8px;border-radius:7px;border:1px solid var(--a1);background:rgba(124,58,237,.12);color:#c4b5fd;font-size:12px;font-weight:600;cursor:pointer;transition:background .2s}
+#btn-save:hover{background:rgba(124,58,237,.22)}
+#save-msg{font-size:11px;color:var(--ok);text-align:center;display:none}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-ico">📄</div>
+  <div>
+    <h1>JobDesc → Resume</h1>
+    <p>Gemini AI · LaTeX · PDF</p>
+  </div>
+</div>
+
+<div class="bd">
+  <div id="warn">⚠ <strong>Gemini API key missing.</strong> Open Settings below and paste your key.</div>
+
+  <button id="btn-gen">
+    <span id="btn-ico">⚡</span>
+    <span id="btn-txt">Generate Tailored Resume</span>
+  </button>
+
+  <div class="steps" id="steps">
+    <div class="step" id="s0">
+      <div class="s-ico" id="si0">1</div>
+      <div><div class="s-lbl">Extracting page content</div><div class="s-det" id="sd0">Reading job description from current tab…</div></div>
+    </div>
+    <div class="step" id="s1">
+      <div class="s-ico" id="si1">2</div>
+      <div><div class="s-lbl">AI tailoring via Gemini</div><div class="s-det" id="sd1">Calling Gemini Flash — ~10 s…</div></div>
+    </div>
+    <div class="step" id="s2">
+      <div class="s-ico" id="si2">3</div>
+      <div><div class="s-lbl">Compiling LaTeX → PDF</div><div class="s-det" id="sd2">LaTeX.Online compiler…</div></div>
+    </div>
+    <div class="step" id="s3">
+      <div class="s-ico" id="si3">4</div>
+      <div><div class="s-lbl">Preparing download</div><div class="s-det" id="sd3">Finalizing PDF…</div></div>
+    </div>
+  </div>
+
+  <div id="err-card"></div>
+
+  <div id="res-card">
+    <div class="res-ttl">✅ Resume ready!</div>
+    <a id="btn-dl" href="#" download="resume.pdf">⬇&nbsp;&nbsp;Download resume.pdf</a>
+    <div class="cloud-row" id="cloud-row" style="display:none">
+      <span class="cloud-lbl">☁ URL</span>
+      <input id="cloud-inp" type="text" readonly />
+      <button id="btn-cpy">Copy</button>
+    </div>
+  </div>
+</div>
+
+<div class="stg-tog" id="stg-tog">
+  <span>⚙ Settings</span>
+  <span class="chv">▾</span>
+</div>
+
+<div id="stg">
+  <div class="fld">
+    <label>Gemini API Key <span style="color:#ef4444">*</span></label>
+    <input id="i-gem" type="password" placeholder="AIzaSy…" autocomplete="off" />
+    <span class="hint">Free key at aistudio.google.com/apikey</span>
+  </div>
+  <div class="row2">
+    <div class="fld">
+      <label>UploadThing Key <em style="font-weight:400">(opt)</em></label>
+      <input id="i-utk" type="password" placeholder="sk_live_…" autocomplete="off" />
+    </div>
+    <div class="fld">
+      <label>UT Region alias <em style="font-weight:400">(opt)</em></label>
+      <input id="i-utr" type="text" placeholder="sea1" autocomplete="off" />
+      <span class="hint">sea1, pdx1, fra1…</span>
+    </div>
+  </div>
+  <button id="btn-save">Save Settings</button>
+  <div id="save-msg">✓ Saved!</div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

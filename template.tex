@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=0.42in, bottom=0.42in, left=0.55in, right=0.55in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+% Section formatting
+\titleformat{\section}{\normalsize\bfseries\uppercase}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+
+% List formatting — very tight
+\setlist[itemize]{noitemsep, topsep=1pt, partopsep=0pt, parsep=0pt, leftmargin=1.1em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\begin{document}
+
+% ─── HEADER ───────────────────────────────────────────────────────────────────
+\begin{center}
+  {\Large\bfseries Piyush Rawat}\\[2pt]
+  \small
+  \href{mailto:orcusworks@gmail.com}{orcusworks@gmail.com}
+  $\,|\,$ +91-7223969523
+  $\,|\,$ Indore, India
+  $\,|\,$ \href{https://github.com/ORCUSio}{github.com/ORCUSio}
+\end{center}
+
+\vspace{-2pt}
+
+
+
+% ─── SKILLS ──────────────────────────────────────────────────────────────────
+\section*{Technical Skills}
+\small
+\textbf{Languages:} TypeScript, JavaScript, C++, SQL, Bash \quad
+\textbf{Backend:} Node.js (Express), NestJS, REST APIs, WebSocket / Socket.IO, JWT, Appwrite\\
+\textbf{Frontend / Mobile:} React, Next.js, React Native (Expo / Capacitor), Tailwind CSS, shadcn/ui\\
+\textbf{AI \& Agents:} OpenAI API, Anthropic API, n8n orchestration, Agentic AI pipelines\\
+\textbf{Infra \& Tooling:} MySQL, PostgreSQL, SQLite, PM2, Vercel, Azure VM (SSH/SFTP), Puppeteer, Firecrawl
+
+% ─── EXPERIENCE ──────────────────────────────────────────────────────────────
+\section*{Experience}
+
+\small\textbf{Freelance Full-Stack Engineer} \hfill Remote \textit{(May 2025 – Present)}
+\begin{itemize}
+  \item Designed and shipped three full-stack production systems — FMCG distribution platform, cloud-native HRMS, and AI website-generation agency — replacing manual workflows with automated, data-driven systems serving real clients.
+  \item Built agentic AI pipelines (n8n, Firecrawl, OpenAI Codex) compressing multi-day processes into sub-10-minute fully automated runs; engineered OCR-powered automation, real-time push (FCM + VAPID), and bidirectional legacy ERP integration.
+\end{itemize}
+
+% ─── PROJECTS ────────────────────────────────────────────────────────────────
+\section*{Projects}
+
+% ── Project 1: FMCG ──────────────────────────────────────────────────────────
+\small\textbf{Ekta Enterprises — Full-Stack FMCG Distribution Platform}\\
+\textit{Node.js, Express, React 18/19, Ionic Capacitor, Socket.IO, SQLite, Puppeteer, Tesseract.js, Firebase FCM, PM2}
+\begin{itemize}
+  \item Built a unified digital ecosystem (mobile ordering app + web admin dashboard + REST API) serving \textbf{200+ retail parties}; custom \textbf{bidirectional DBF ORM} bridges the modern stack with a 20-year-old on-premise ERP with zero database migration.
+  \item Engineered a \textbf{zero-dependency fuzzy search engine} (Levenshtein + token matching + Hindi transliteration) across 1,000+ SKUs achieving sub-second search; automated bank reconciliation via Puppeteer + Tesseract OCR — eliminating a 20-min daily manual task.
+  \item \textbf{Impact:} Order processing $\downarrow$70\%, invoice generation $\downarrow$60\%, outstanding tracking effort $\downarrow$80\%, attendance logging $\downarrow$90\%; 100\% uptime on production VPS.
+\end{itemize}
+
+% ── Project 2: n8n AI Agency ─────────────────────────────────────────────────
+\small\textbf{n8n AI Website Generation Agency — Agentic Automation Pipeline}\\
+\textit{n8n (self-hosted), Firecrawl API, OpenAI Codex CLI, Azure VM (SSH/SFTP), GitHub REST API, Vercel CLI, Bash, GSAP}
+\begin{itemize}
+  \item Designed a \textbf{fully autonomous 12-node n8n pipeline} — single HTTP POST triggers scrape (Firecrawl), AI code generation (Codex), quality review, GitHub push, and Vercel deploy in $\sim$10 min, cutting website production time by \textbf{95\%+}.
+  \item Built a \textbf{two-turn AI critique loop} (content injection → scored marketing critique) and a \textbf{structured knowledge layer} (\texttt{knowledge.json}) as a universal interface between scraped brand data and parameterized HTML templates.
+  \item \textbf{Impact:} 6 production pages/client with GSAP animations; 3 URLs scraped \& structured in $<$60 s; second \textbf{image-to-site pipeline} via Google Drive — non-technical users deploy full sites from a single screenshot drop.
+\end{itemize}
+
+% ── Project 3: HRMS ──────────────────────────────────────────────────────────
+\small\textbf{Agent Management — Cloud-Native HRMS Platform}\\
+\textit{Next.js 16 (App Router), TypeScript, Appwrite (Auth / NoSQL / Storage), TanStack Query, SheetJS, Puppeteer}
+\begin{itemize}
+  \item Full-stack HRMS covering complete employee lifecycle (attendance, leave, payroll, onboarding, certificates, RBAC); \textbf{Excel ingestion pipeline} (SheetJS) resolves 50+ column variations and upserts to Appwrite — \textbf{80\% reduction} in monthly payroll data entry.
+  \item \textbf{Lazy schema provisioner} idempotently bootstraps 3 collections, 2 indexes, and 1 storage bucket on first boot — setup time 30 min $\rightarrow$ \textbf{60 seconds}; \textbf{9-page RBAC} (5 roles × 4 permissions × per-user overrides) with O(1) resolution, zero DB round-trips per check.
+\end{itemize}
+
+% ─── EDUCATION ───────────────────────────────────────────────────────────────
+\section*{Education}
+\small\textbf{B.Tech in Computer Science and Engineering}\hfill Graduation: 2027\\
+Institute of Engineering and Technology, DAVV — Indore
+
+
+\end{document}

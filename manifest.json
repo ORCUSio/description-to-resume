@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "JobDesc → Resume",
+  "version": "1.0.0",
+  "description": "Tailors your resume to any job description using Gemini AI → LaTeX → PDF.",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://0x0.st/*",
+    "https://latexonline.cc/*",
+    "https://texlive.net/*",
+    "https://api.uploadthing.com/*",
+    "https://*.ingest.uploadthing.com/*",
+    "https://utfs.io/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "JobDesc → Resume",
+    "default_icon": {
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "128": "icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "template.tex"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
